@@ -19,18 +19,51 @@ verification environment.
 
 Test → Env → Agent → (Driver, Sequencer, Monitor) → Scoreboard
 
+
+---
+
 ## 🧪 Test Scenarios
 
--   wr_test
--   wr_rd_test
--   wr_rd_parll_test
--   wr_then_rd_test
+### 🔹 1. Write Only Test (`wr_test`)
+- Continuously writes data into FIFO
+- Checks full condition
 
-## ▶️ Simulation
+---
 
-vlog \*.sv\
-vsim -c testbench -do "run -all"
+### 🔹 2. Write + Read Test (`wr_rd_test`)
+- Writes data and then reads
+- Validates FIFO order
 
-## 👨‍💻 Author
+---
 
-Your Name
+### 🔹 3. Parallel Read/Write (`wr_rd_parll_test`)
+- Simultaneous read and write operations
+- Tests real-time FIFO behavior
+
+---
+
+### 🔹 4. Write Then Read (`wr_then_rd_test`)
+- Burst write followed by burst read
+- Ensures correct sequencing
+
+---
+
+## 🔍 Verification Strategy
+
+### ✔️ Data Checking
+- Scoreboard uses queue model
+- Push on write, pop on read
+
+### ✔️ Functional Checks
+- FIFO order maintained
+- No data corruption
+- No data loss
+
+### ✔️ Corner Cases Covered
+- FIFO full condition
+- FIFO empty condition
+- Back-to-back transactions
+- Simultaneous read/write
+
+---
+
